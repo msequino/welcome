@@ -52,7 +52,7 @@ The logic is a pure function, no React, no Supabase, so it's covered by plain un
 
 ## The workflow: like at work, but with agents
 
-Lovable generated the prototype. From then on, development runs through Claude Code, inside a fixed process:
+Lovable generated the prototype. From then on, development runs through Claude Code, inside a fixed process. Call it an agentic SDLC: the classic software lifecycle (requirements, issues, PRs, CI/CD, reviews), with an agent doing most of the typing and me owning every decision.
 
 1. **Requirements**: I describe what I want and why.
 2. **GitHub issues**: every request becomes an issue titled like "Area > what". In a week there were more than 30, from renaming a player to splitting the pitch fee.
