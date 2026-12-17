@@ -20,8 +20,20 @@
     margin-bottom: $spacing-md;
 }
 
-#data-fs-success {
+.form-status-success {
     color: $success;
+}
+
+.form-status-error {
+    color: $danger;
+}
+
+.form-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 header {
