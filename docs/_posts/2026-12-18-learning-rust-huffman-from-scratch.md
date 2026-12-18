@@ -7,7 +7,7 @@ tags:
   - learning
   - compression
   - ai-assisted-development
-excerpt: "A CLI that compresses files with RLE and Huffman, written by hand to learn Rust. Huffman beats RLE, gzip beats both, and 8 tests are still red."
+excerpt: "A CLI that compresses files with RLE and Huffman, written by hand to learn Rust. Huffman beats RLE, gzip beats both, and there's still a list of things to fix."
 ---
 
 In my [last post]({{ site.baseurl }}{% post_url 2026-12-17-calcetto-app-built-like-at-work %}) an agent wrote almost all the code and I owned the decisions. This project is the exact opposite. It's a small command-line tool that compresses and decompresses files, and the repo has an `AGENTS.md` whose first rule is: **don't create, modify or delete Rust code**. Not even to fix an obvious bug. Not even `cargo fmt`.
@@ -97,7 +97,7 @@ Huffman saves 39%, and gzip still beats it, because gzip does Huffman *on top of
 
 This is a learning project, so here's the honest list:
 
-- **8 tests out of 34 are red.** The Huffman decompression tests are a copy of the RLE ones (`decompress(&[3, b'A', 2, b'B'])` makes no sense for a format with a header). There's a `TODO` in the code saying exactly that. The round-trip tests, the ones that matter, all pass.
+- **Huffman decompression has no unit tests of its own.** The first ones I wrote were a copy of the RLE tests (`decompress(&[3, b'A', 2, b'B'])` makes no sense for a format with a header), so 8 of them were red. I commented them out: the suite is green now (25 tests), but only because those checks are gone. Huffman decompression is covered by the round-trip tests, which compress and decompress the same input and compare. Proper tests on the header and the tree (wrong magic number, truncated file) are still to write.
 - **Only text files.** The input is read into a `String`, so a binary file fails with "stream did not contain valid UTF-8". Compression should work on bytes, not characters. That's the next refactor.
 - **Same input, different output.** Nodes are compared by frequency only, and the frequencies come from a `HashMap`, whose iteration order is random in Rust on purpose. With ties, the tree changes from run to run. I compressed the same file three times and got three different files. They all decompress correctly, because the tree is in the file, but non-deterministic output makes testing and caching harder. The fix is a tie-breaker on the character.
 - **One `read()` call** to load the file for decompression. `read()` doesn't promise to fill the buffer, and clippy flags it as an error. `read_to_end` or `fs::read` is the right call.
@@ -111,4 +111,4 @@ None of these is a mystery. They're all in the review notes, and fixing them by 
 3. **Measure before you believe.** "RLE compresses" is true on paper. On my text it made the file twice as big.
 4. **Rust makes you write down what Java lets you assume**: who owns a node, how big a type is, what happens when a read fails.
 
-Next steps: work on bytes instead of strings, fix the Huffman tests, deterministic trees. And maybe LZ77, to see how close I can get to gzip.
+Next steps: work on bytes instead of strings, real tests for Huffman decompression, deterministic trees. And maybe LZ77, to see how close I can get to gzip.
