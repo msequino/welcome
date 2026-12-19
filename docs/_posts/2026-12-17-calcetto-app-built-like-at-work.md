@@ -10,7 +10,7 @@ tags:
 excerpt: "Getting a prototype out of AI took a day. Making it something I'd trust with my friends' data took the rest of the week."
 ---
 
-**TL;DR** I had 7 days to give our 25-player five-a-side group an app for sign-ups, results and stats, built with AI but under the rules of a real project. The prototype took a day; the rest of the week went into permissions, encrypted backups, migrations and tests. Infrastructure cost: zero, on free tiers. The bug that mattered most was one the agent didn't see.
+**TL;DR** I had 7 days to give our 25-player five-a-side group an app for sign-ups, results and stats, built with AI but under the rules of a real project. It was ready on time. The prototype took a day; the rest of the week went into permissions, encrypted backups, migrations and tests. Infrastructure cost: zero, on free tiers. The bug that mattered most was one the agent didn't see.
 
 ## The problem, and why it mattered
 
@@ -63,6 +63,7 @@ Balancing teams has two problems: little data and a search space. A player who w
 
 ## How it turned out
 
+- **It shipped on time.** The app was ready for the next Monday game, as planned.
 - **25 players are in, 1 match is recorded.** Then the Christmas break started; games resume in January. So the 1000-row limit was a problem I fixed before it hit, not one I watched happen.
 - **Only my group uses it.** The process is production-grade, the product isn't yet: notifications are missing, and there are open issues I want closed before letting others in (players' name privacy, for one). The code already supports multiple groups, each with its own invite code.
 - **The monthly checks haven't run yet.** I'll update this post with their first results.
