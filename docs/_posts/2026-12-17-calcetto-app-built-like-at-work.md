@@ -91,3 +91,5 @@ The agent caught all of these, while working or in its own reviews. Except the 1
 3. **A backup is a copy of personal data.** Encrypt it with a key only you hold, and keep only what you need to start over.
 
 *The stack, for the curious: TanStack Start and React 19, Supabase (Postgres, RLS, Google login), Cloudflare Workers, GitHub Actions for CI, CD and backups, Vitest and pgTAP for tests.*
+
+*The repo is private, but I'm happy to walk you through it.*

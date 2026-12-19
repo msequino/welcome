@@ -31,6 +31,14 @@ Every post opens with a **TL;DR** of two or three lines right after the front ma
 - Use "agentic SDLC" for AI-assisted development with a real process. Never "ADLC" (ambiguous).
 - Never write experience, numbers or results Manuel didn't give. If a fact is missing, leave a `[TODO: ...]` and ask.
 
+## Source code
+
+Every post about a project says where its code is:
+
+- **Public repository:** link it, near the end of the post ("The code is on [GitHub](...)").
+- **Private repository:** say so, in one line: *"The repo is private, but I'm happy to walk you through it."* Never link a private repository: readers would get a 404.
+- Before a private repository is made public, check its whole history (migrations and seed files included) for personal data.
+
 ## Confidentiality
 
 - No client or employer names for work projects: describe them ("a large Italian bank", "a financial group"). Orders of magnitude are fine, exact figures only if Manuel confirms they can be public.
