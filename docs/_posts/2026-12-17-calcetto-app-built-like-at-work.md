@@ -12,6 +12,8 @@ excerpt: "Getting a prototype out of AI took a day. Making it something I'd trus
 
 **TL;DR** I had 7 days to give our 25-player five-a-side group an app for sign-ups, results and stats, built with AI but under the rules of a real project. It was ready on time. The prototype took a day; the rest of the week went into permissions, encrypted backups, migrations and tests. Infrastructure cost: zero, on free tiers. The bug that mattered most was one the agent didn't see.
 
+**Code:** the repo is private, but I'm happy to walk you through it.
+
 ## The problem, and why it mattered
 
 Every Monday our group of 25 players gets together for five-a-side. Sign-ups lived in a WhatsApp group: fine for "I'm in", useless for anything else. No stats, no match history, no reminders. I wanted a phone app where everyone signs up for the next game, and where only the organizer enters the score and the scorers.

@@ -21,7 +21,7 @@ Add these only when there is something true to say:
 - **What went wrong, or what I'd do differently.** This is what makes the rest credible.
 - **What I'm taking home.** At most three points.
 
-Every post opens with a **TL;DR** of two or three lines right after the front matter: the problem, the choice, the result.
+Every post opens with a **TL;DR** of two or three lines right after the front matter: the problem, the choice, the result. The line right after it says where the code is (see Source code).
 
 ## Style
 
@@ -30,6 +30,14 @@ Every post opens with a **TL;DR** of two or three lines right after the front ma
 - Concrete over generic: names of tools, numbers, real mistakes. No slogans.
 - Use "agentic SDLC" for AI-assisted development with a real process. Never "ADLC" (ambiguous).
 - Never write experience, numbers or results Manuel didn't give. If a fact is missing, leave a `[TODO: ...]` and ask.
+
+## Source code
+
+Every post about a project says where its code is, at the top of the post, on the line right after the TL;DR:
+
+- **Public repository:** link it ("**Code:** [GitHub](...)").
+- **Private repository:** say so, in one line: "**Code:** the repo is private, but I'm happy to walk you through it." Never link a private repository: readers would get a 404.
+- Before a private repository is made public, check its whole history (migrations and seed files included) for personal data.
 
 ## Confidentiality
 
