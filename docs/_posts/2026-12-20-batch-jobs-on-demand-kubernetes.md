@@ -7,10 +7,10 @@ tags:
   - spring-batch
   - helm
   - platform-engineering
-excerpt: "Batch apps ran as always-on services waiting for a REST call. I proposed running them as Kubernetes Jobs launched by the company scheduler: in production within six months, and simple to adopt."
+excerpt: "A bridge between the company's legacy job scheduler and containerized apps: batch jobs on Kubernetes that start on demand, in production within six months."
 ---
 
-**TL;DR** In a very large company, Spring Batch apps on Kubernetes ran as always-on services, waiting for a REST call to start working. I came up with a way to run them as Kubernetes Jobs, started on demand by the scheduler the whole company already uses, without waiting for the vendor's native integration. It reached production within six months, and three months later it was running about ten schedules. Its strength is how little a team has to change to adopt it.
+**TL;DR** In a very large company, Spring Batch apps on Kubernetes ran as always-on services, waiting for a REST call to start working. I came up with a bridge between the legacy world and the containerized one: the enterprise scheduler the whole company already uses can now start Kubernetes Jobs on demand, as one more step in its flows, without waiting for the vendor's native integration. It reached production within six months, and three months later it was running about ten schedules. Its strength is how little a team has to change to adopt it.
 
 **Code:** the repo is private (it's work), but I'm happy to walk you through the design.
 
@@ -20,7 +20,7 @@ Every batch in the company is launched by an enterprise job scheduler. It's more
 
 On Kubernetes, though, there was no way to deploy a Spring Batch job as a job. Colleagues had worked around it with a service that started the processing when it received a REST call. It worked, but the service stayed up all day to do a few minutes of work. And it wasn't one service: many applications were built that way. I can't put a number on it, because the company is very large, but whatever an idle service costs has to be multiplied by a lot of deployments.
 
-What I wanted: the job's resources exist only while the job runs.
+The deeper problem was a missing link. The scheduler is where the company's legacy world lives: every existing flow, every dependency between systems, is defined there. Containerized apps sat outside it, reachable only through a REST call. What I wanted: a containerized batch that any scheduler flow can start, like any other step, with resources that exist only while the job runs. [TODO: Manuel, a second concrete example of a legacy system or flow now chained to a containerized app, besides the FTP file transfer]
 
 ## My role and the constraints
 
@@ -34,7 +34,7 @@ What I wanted: the job's resources exist only while the job runs.
 
 ### Kubernetes Jobs instead of an always-on service
 
-Each batch app is deployed once, through the company's standard release process, with a CronJob. The CronJob is only a template. When the scheduler reaches that step of its flow, it calls a script on a shared VM. The script creates a Job from the CronJob, waits for it to finish, and returns an exit code the scheduler understands. So the batch fits in the scheduler's chains like any other step, and the pod exists only while the job runs.
+Each batch app is deployed once, through the company's standard release process, with a CronJob. The CronJob is only a template. When the scheduler reaches that step of its flow, it calls a script on a shared VM. The script creates a Job from the CronJob, waits for it to finish, and returns an exit code the scheduler understands. So the batch fits in the scheduler's chains like any other step, and the pod exists only while the job runs. Receiving a file over FTP and then processing it is one use case; whatever the scheduler already orchestrates can now hand off to a containerized app.
 
 The alternative we couldn't take was the vendor's native integration: right tool, wrong timing. Switching scheduler was never on the table.
 
@@ -63,6 +63,6 @@ The script runs with a dedicated service account.
 
 ## What I'm taking home
 
-1. **The best solution is the one that fits the constraints you can't change.** The scheduler was staying, so the job was to make Kubernetes speak its language: start, wait, exit code.
+1. **Bridge the legacy world, don't replace it.** The scheduler was staying, so the job was to make Kubernetes speak its language: start, wait, exit code. Once it does, every existing flow can reach a containerized app.
 2. **Make it easy to adopt.** If switching costs a team one CronJob and one step in its scheduler flow, there's little to argue about.
 3. **Version from day one.** Fifteen numbered copies of a script are a cost you pay later, all at once.
