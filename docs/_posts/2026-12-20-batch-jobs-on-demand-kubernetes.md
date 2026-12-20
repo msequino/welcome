@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "On-demand batch jobs in enterprise clusters"
+title: "Bridging a legacy scheduler and Kubernetes"
 date: 2026-12-20
 tags:
   - kubernetes
