@@ -48,7 +48,10 @@ Production runs on more than one OpenShift farm. For each run the script probes 
 
 ### Security
 
-[TODO: Manuel, which security rules did you define? E.g. service account and RoleBinding scoped to one namespace, encrypted tokens on the VM, what the script is NOT allowed to do. Only what can be public.]
+Two pieces here were mine.
+
+- **A service account that can launch batches and nothing else.** Its Role, bound to a single namespace, can read the CronJob, create, watch and delete Jobs, and read pods and their logs. It can't create Deployments or install anything: if the script is misused, the worst it can do is start a batch that already exists.
+- **Credentials without a vault.** The company has no vault the script could fetch credentials from. So the service account token sits in a file on the VM encrypted with AES-256, and the master key is kept apart from it, in a system variable. The script decrypts the token at runtime and never logs it. I know the limit: anyone with full access to the VM can get both. It protects the file if it gets copied or ends up in a backup, and it's a stopgap until a vault exists.
 
 ## How it turned out
 
