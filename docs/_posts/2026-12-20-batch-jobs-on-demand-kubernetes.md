@@ -7,10 +7,10 @@ tags:
   - spring-batch
   - helm
   - platform-engineering
-excerpt: "Batch apps ran as always-on services waiting for a REST call. I proposed running them as Kubernetes Jobs launched by the company scheduler: in production within six months, used by 4-5 teams three months later."
+excerpt: "Batch apps ran as always-on services waiting for a REST call. I proposed running them as Kubernetes Jobs launched by the company scheduler: in production within six months, and simple to adopt."
 ---
 
-**TL;DR** In a very large company, Spring Batch apps on Kubernetes ran as always-on services, waiting for a REST call to start working. I came up with a way to run them as Kubernetes Jobs, started on demand by the scheduler the whole company already uses, without waiting for the vendor's native integration. It reached production within six months, and three months later at least 4-5 teams were using it for about ten schedules.
+**TL;DR** In a very large company, Spring Batch apps on Kubernetes ran as always-on services, waiting for a REST call to start working. I came up with a way to run them as Kubernetes Jobs, started on demand by the scheduler the whole company already uses, without waiting for the vendor's native integration. It reached production within six months, and three months later it was running about ten schedules. Its strength is how little a team has to change to adopt it.
 
 **Code:** the repo is private (it's work), but I'm happy to walk you through the design.
 
@@ -53,7 +53,7 @@ The script runs with a dedicated service account.
 ## How it turned out
 
 - **In production within six months** of the first commit.
-- **Adoption: at least 4-5 teams within three months** of going live, running about ten schedules.
+- **Simple to adopt.** A batch app doesn't change: it ships a CronJob through the standard release process, and the scheduler calls the script like any other step. Within three months of going live it was running about ten schedules.
 - **I don't have resource numbers.** I can't measure how much it saved across the company. What I know is the model: resources are used for the job's duration, not all day.
 
 ## What went wrong, or what I'd do differently
@@ -64,5 +64,5 @@ The script runs with a dedicated service account.
 ## What I'm taking home
 
 1. **The best solution is the one that fits the constraints you can't change.** The scheduler was staying, so the job was to make Kubernetes speak its language: start, wait, exit code.
-2. **When you can't measure savings, measure adoption.** I couldn't count the resources saved, but 4-5 teams in three months tells me the model works for people other than me.
+2. **Make it easy to adopt.** If switching costs a team one CronJob and one step in its scheduler flow, there's little to argue about.
 3. **Version from day one.** Fifteen numbered copies of a script are a cost you pay later, all at once.
