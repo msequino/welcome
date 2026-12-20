@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Bridging a legacy scheduler and Kubernetes"
-date: 2026-12-20
+date: 2026-12-26
 tags:
   - kubernetes
   - spring-batch
