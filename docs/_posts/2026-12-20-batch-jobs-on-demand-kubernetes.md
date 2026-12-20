@@ -5,7 +5,6 @@ date: 2026-12-20
 tags:
   - kubernetes
   - spring-batch
-  - helm
   - platform-engineering
 excerpt: "A bridge between the company's legacy job scheduler and containerized apps: batch jobs on Kubernetes that start on demand, in production within six months."
 ---
@@ -28,7 +27,7 @@ The deeper problem was a missing link. The scheduler is where the company's lega
 - **The scheduler was not negotiable.** The enterprise scheduler runs every batch in the company. Anything that needed a different scheduler was out.
 - **Time.** The scheduler's vendor offers a native Kubernetes integration, but it wouldn't have been ready when we needed it.
 - **Software installs follow the standard process.** A script that launches batch jobs must not become a side door to install software on the clusters.
-- **Several platforms and environments.** Several Kubernetes clusters (EKS among them), and four environments, from test to production.
+- **Several platforms and environments.** Several Kubernetes clusters, and four environments, from test to production.
 
 ## How we built it, and what we didn't choose
 
@@ -63,7 +62,6 @@ The script runs with a dedicated service account.
 ## What went wrong, or what I'd do differently
 
 - **No versioning until the first stable release.** Before the first stable release we worked without gitflow or any standard, and the script lived in numbered copies, one per version, up to the fifteenth. From then on there's a single script and SemVer tags. We should have started there. A few days after the first stable release we shipped a new major version, because `jq` became a new requirement on the VM: a breaking change for anyone running the script, so the version had to say so.
-- **The "no installs" rule lives in the environment, not in the code.** The script still contains an optional `helm upgrade --install` step. Today it can't run, because Helm isn't installed on the server, but a rule that holds only because a tool is missing is fragile. The step is going to be removed from the script.
 
 ## What I'm taking home
 
