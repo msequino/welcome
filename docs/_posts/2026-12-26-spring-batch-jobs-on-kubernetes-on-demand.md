@@ -51,7 +51,7 @@ Production runs on more than one OpenShift farm. For each run the script probes 
 Two pieces here were mine.
 
 - **A service account that can launch batches and nothing else.** Its Role, bound to a single namespace, can read the CronJob, create, watch and delete Jobs, and read pods and their logs. It can't create Deployments or install anything: if the script is misused, the worst it can do is start a batch that already exists.
-- **Credentials without a vault.** The company has no vault the script could fetch credentials from. So the service account token sits in a file on the VM encrypted with AES-256, and the master key is kept apart from it, in a system variable. The script decrypts the token at runtime and never logs it. I know the limit: anyone with full access to the VM can get both. It protects the file if it gets copied or ends up in a backup, and it's a stopgap until a vault exists.
+- **Credentials without a vault.** The company has no vault the script could fetch credentials from, so the service account token is stored encrypted at rest, and the script never logs it. It's a deliberate stopgap until a company vault exists.
 
 ## How it turned out
 
