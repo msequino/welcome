@@ -20,7 +20,7 @@ Every batch in the company is launched by an enterprise job scheduler. It's more
 
 On Kubernetes, though, there was no way to deploy a Spring Batch job as a job. Colleagues had worked around it with a service that started the processing when it received a REST call. It worked, but the service stayed up all day to do a few minutes of work. And it wasn't one service: many applications were built that way. I can't put a number on it, because the company is very large, but whatever an idle service costs has to be multiplied by a lot of deployments.
 
-The deeper problem was a missing link. The scheduler is where the company's legacy world lives: every existing flow, every dependency between systems, is defined there. Containerized apps sat outside it, reachable only through a REST call. What I wanted: a containerized batch that any scheduler flow can start, like any other step, with resources that exist only while the job runs. [TODO: Manuel, a second concrete example of a legacy system or flow now chained to a containerized app, besides the FTP file transfer]
+The deeper problem was a missing link. The scheduler is where the company's legacy world lives, and it's also where operations happen: a support team monitors every schedule and gets alerts from the scheduler when something fails. A batch that runs only inside Kubernetes is invisible to them. What I wanted: a containerized batch that a scheduler flow starts like any other step, watched by the same people with the same alerts, with resources that exist only while the job runs.
 
 ## My role and the constraints
 
@@ -34,9 +34,13 @@ The deeper problem was a missing link. The scheduler is where the company's lega
 
 ### Kubernetes Jobs instead of an always-on service
 
-Each batch app is deployed once, through the company's standard release process, with a CronJob. The CronJob is only a template. When the scheduler reaches that step of its flow, it calls a script on a shared VM. The script creates a Job from the CronJob, waits for it to finish, and returns an exit code the scheduler understands. So the batch fits in the scheduler's chains like any other step, and the pod exists only while the job runs. Receiving a file over FTP and then processing it is one use case; whatever the scheduler already orchestrates can now hand off to a containerized app.
+Each batch app is deployed once, through the company's standard release process, with a CronJob. The CronJob is only a template. When the scheduler reaches that step of its flow, it calls a script on a shared VM. The script creates a Job from the CronJob, waits for it to finish, and returns an exit code the scheduler understands. So the batch fits in the scheduler's chains like any other step, and the pod exists only while the job runs. The main use case is receiving a file over FTP and then processing it. Sending files to the data lake works the same way: it goes through FTP too, followed by a containerized step.
 
-The alternative we couldn't take was the vendor's native integration: right tool, wrong timing. Switching scheduler was never on the table.
+Alternatives we rejected:
+
+- **Plain Kubernetes CronJobs, scheduled by Kubernetes itself.** The simplest option on paper, and on demand too. But the support team would get no alerts: the jobs would live outside the scheduler they monitor. That alone ruled it out.
+- **The vendor's native integration:** right tool, wrong timing.
+- **Switching scheduler** was never on the table.
 
 ### Build the Job before creating it
 
@@ -63,6 +67,6 @@ The script runs with a dedicated service account.
 
 ## What I'm taking home
 
-1. **Bridge the legacy world, don't replace it.** The scheduler was staying, so the job was to make Kubernetes speak its language: start, wait, exit code. Once it does, every existing flow can reach a containerized app.
+1. **Bridge the legacy world, don't replace it.** The scheduler was staying, so the job was to make Kubernetes speak its language: start, wait, exit code. Once it does, containerized jobs get the same monitoring and alerts as everything else.
 2. **Make it easy to adopt.** If switching costs a team one CronJob and one step in its scheduler flow, there's little to argue about.
 3. **Version from day one.** Fifteen numbered copies of a script are a cost you pay later, all at once.
