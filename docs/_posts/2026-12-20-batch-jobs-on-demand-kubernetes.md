@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Batch on Kubernetes, on demand"
+title: "On-demand batch jobs in enterprise clusters"
 date: 2026-12-20
 tags:
   - kubernetes
