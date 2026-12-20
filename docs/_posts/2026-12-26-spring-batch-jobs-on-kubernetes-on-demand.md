@@ -34,13 +34,9 @@ What I wanted: the job's resources exist only while the job runs.
 
 ### Kubernetes Jobs instead of an always-on service
 
-Each batch app is deployed once, through the normal release process, as a Helm chart that defines a CronJob. The CronJob is only a template. When IWS reaches that step of its flow, it calls a script on a shared VM. The script creates a Job from the CronJob, waits for it to finish, and returns an exit code IWS understands. So the batch fits in the scheduler's chains like any other step, and the pod exists only while the job runs.
+Each batch app is deployed once, through the company's standard release process, with a CronJob. The CronJob is only a template. When IWS reaches that step of its flow, it calls a script on a shared VM. The script creates a Job from the CronJob, waits for it to finish, and returns an exit code IWS understands. So the batch fits in the scheduler's chains like any other step, and the pod exists only while the job runs.
 
 The alternative we couldn't take was the native IWS integration: right tool, wrong timing. Switching scheduler was never on the table.
-
-### One chart, values per environment and cluster
-
-The repo splits in two layers. One chart holds the Job and CronJob templates. A second layer holds only the values: per environment, then per cluster (image, tag, mounts). A team adding a batch writes values, not templates. [TODO: Manuel, was this split your choice or the architects'? What was the alternative, e.g. one chart per app?]
 
 ### Build the Job before creating it
 
