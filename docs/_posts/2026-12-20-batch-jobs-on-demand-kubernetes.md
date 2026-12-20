@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Batch jobs that start on demand: plugging the company scheduler into Kubernetes"
+title: "Batch on Kubernetes, on demand"
 date: 2026-12-20
 tags:
   - kubernetes
