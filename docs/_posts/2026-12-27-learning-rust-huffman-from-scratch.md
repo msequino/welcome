@@ -9,9 +9,9 @@ tags:
 excerpt: "I wanted to feel what it's like when the compiler owns memory rules, so I wrote RLE and Huffman by hand: Huffman cuts text to 61%, RLE doubles it."
 ---
 
-**TL;DR** I wanted to work with a language where the compiler manages and constrains memory, so I wrote a file compressor in Rust, by hand, with an agent allowed to review but not to write code. About ten hours over six weekends. Huffman shrinks a Markdown file to 61% of its size, gzip to 46%, and RLE makes it twice as big.
+**TL;DR** I wanted to work with a language where the compiler manages and constrains memory, so I wrote a file compressor in Rust, by hand, with an agent allowed to review but not to write code. About twenty hours of weekend time. Huffman shrinks a Markdown file to 61% of its size, gzip to 46%, and RLE makes it twice as big.
 
-**Code:** [GitHub](https://github.com/msequino/file-compression/tree/develop) (the work is on the `develop` branch).
+**Code:** [GitHub](https://github.com/msequino/file-compression)
 
 ## The problem, and why it mattered
 
@@ -22,7 +22,7 @@ Reading about ownership is easy. Feeling it takes a real case, with real data st
 ## My role and the constraints
 
 - **Solo, by hand.** The repo has an `AGENTS.md` whose first rule is: don't create, modify or delete Rust code. Not even to fix an obvious bug, not even `cargo fmt`. The agent can review, explain which Rust concept is involved, give hints in steps (concept first, then direction, code only if I ask) and open GitHub issues. The typing is mine. In the [football app post]({{ site.baseurl }}{% post_url 2026-12-17-calcetto-app-built-like-at-work %}) an agent wrote almost all the code; here the point is the opposite.
-- **Time: one or two hours on weekends**, plus the odd evening. About ten hours in all, from mid-November to late December.
+- **Time: about twenty hours**, on weekends, from mid-November to late December. It is a side project.
 - **Simplify where it doesn't teach.** I cut corners on purpose to keep moving, and I name each of them below.
 
 The tool is a CLI:
