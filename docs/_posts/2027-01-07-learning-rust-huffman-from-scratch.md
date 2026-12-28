@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Learning Rust by writing Huffman from scratch"
-date: 2026-12-27
+date: 2027-01-07
 tags:
   - rust
   - learning
