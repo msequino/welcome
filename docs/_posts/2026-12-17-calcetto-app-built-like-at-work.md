@@ -23,7 +23,7 @@ The app was also something else: my test bench for building software with AI. A 
 ## My role and the constraints
 
 - **Deadline: 7 days.** I wanted to show the app at the next Monday game.
-- **Team: me and an agent.** Lovable generated the prototype; from then on Claude Code did most of the typing. I wrote the requirements and decided what went to production. Before merging a PR I tried the change in the app, read the PR summary and relied on the automated checks. I didn't read the code: that's what tests, CI and the agent's own reviews were for. Call it an agentic SDLC: the classic lifecycle (requirements, issues, PRs, CI/CD, reviews), with an agent writing and reviewing the code and me owning every decision. In one week that meant more than 30 GitHub issues.
+- **Team: me and an agent.** Lovable generated the prototype; from then on Claude Code did most of the typing. I wrote the requirements and decided what went to production. I approved PRs from their summary and the automated checks, and I tried every change in the app myself. I didn't read the code: that's what tests, CI and the agent's own reviews were for. Call it an agentic SDLC: the classic lifecycle (requirements, issues, PRs, CI/CD, reviews), with an agent writing and reviewing the code and me owning every decision. In one week that meant more than 30 GitHub issues.
 - **Real personal data.** Names and emails of people I see every week.
 
 ## How I built it, and what I didn't choose
