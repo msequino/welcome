@@ -10,7 +10,7 @@ tags:
 excerpt: "Getting a prototype out of AI took a day. Making it something I'd trust with my friends' data took the rest of the week."
 ---
 
-**TL;DR** I had 7 days to give our 25-player five-a-side group an app for sign-ups, results and stats, built with AI but under the rules of a real project. It was ready on time. The prototype took a day; the rest of the week went into permissions, encrypted backups, migrations and tests. Infrastructure cost: zero, on free tiers. The bug that mattered most was one the agent didn't see.
+**TL;DR** I had 7 days to give our 25-player five-a-side group an app for sign-ups, results and stats, built with AI but under most of the rules of a real project. It was ready on time. The prototype took a day; the rest of the week went into permissions, encrypted backups, migrations and tests. Infrastructure cost: zero, on free tiers. The bug that mattered most was one the agent didn't see.
 
 **Code:** the repo is private, but I'm happy to walk you through it.
 
@@ -23,7 +23,7 @@ The app was also something else: my test bench for building software with AI. A 
 ## My role and the constraints
 
 - **Deadline: 7 days.** I wanted to show the app at the next Monday game.
-- **Team: me and an agent.** Lovable generated the prototype; from then on Claude Code did most of the typing. I wrote the requirements and decided what went to production. I approved PRs from their summary and the automated checks, and I tried every change in the app myself. I didn't read the code: that's what tests, CI and the agent's own reviews were for. It's a deliberate shortcut for a side project, and the one place where this wasn't like work: on a real project I'd review the code too. Call it an agentic SDLC: the classic lifecycle (requirements, issues, PRs, CI/CD, reviews), with an agent writing and reviewing the code and me owning every decision. In one week that meant more than 30 GitHub issues.
+- **Team: me and an agent.** Lovable generated the prototype; from then on Claude Code did most of the typing. I wrote the requirements and decided what went to production. I approved PRs from their summary and the automated checks, and I tried every change in the app myself. I didn't read the code: that's what tests, CI and the agent's own reviews were for. It's a deliberate shortcut for a side project, and one way this wasn't like work: on a real project I'd review the code too. Call it an agentic SDLC: the classic lifecycle (requirements, issues, PRs, CI/CD, reviews), with an agent writing and reviewing the code and me owning every decision. In one week that meant more than 30 GitHub issues.
 - **Real personal data.** Names and emails of people I see every week.
 
 ## How I built it, and what I didn't choose
