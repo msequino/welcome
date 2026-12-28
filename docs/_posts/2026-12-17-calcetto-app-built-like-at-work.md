@@ -10,7 +10,7 @@ tags:
 excerpt: "Getting a prototype out of AI took a day. Making it something I'd trust with my friends' data took the rest of the week."
 ---
 
-**TL;DR** I had 7 days to give our 25-player five-a-side group an app for sign-ups, results and stats, built with AI but under the rules of a real project. It was ready on time. The prototype took a day; the rest of the week went into permissions, encrypted backups, migrations and tests. Infrastructure cost: zero, on free tiers. The bug that mattered most was one the agent didn't see.
+**TL;DR** I had 7 days to give our 25-player five-a-side group an app for sign-ups, results and stats, built with AI but under most of the rules of a real project. It was ready on time. The prototype took a day; the rest of the week went into permissions, encrypted backups, migrations and tests. Infrastructure cost: zero, on free tiers. The bug that mattered most was one the agent didn't see.
 
 **Code:** the repo is private, but I'm happy to walk you through it.
 
@@ -23,7 +23,7 @@ The app was also something else: my test bench for building software with AI. A 
 ## My role and the constraints
 
 - **Deadline: 7 days.** I wanted to show the app at the next Monday game.
-- **Team: me and an agent.** Lovable generated the prototype; from then on Claude Code did most of the typing. I wrote the requirements, reviewed and merged every PR, and decided what went to production. Call it an agentic SDLC: the classic lifecycle (requirements, issues, PRs, CI/CD, reviews), with an agent writing the code and me owning every decision. In one week that meant more than 30 GitHub issues.
+- **Team: me and an agent.** Lovable generated the prototype; from then on Claude Code did most of the typing. I wrote the requirements and decided what went to production. I approved PRs from their summary and the automated checks, and I tried every change in the app myself. I didn't read the code: that's what tests, CI and the agent's own reviews were for. It's a deliberate shortcut for a side project, and one way this wasn't like work: on a real project I'd review the code too. Call it an agentic SDLC: the classic lifecycle (requirements, issues, PRs, CI/CD, reviews), with an agent writing and reviewing the code and me owning every decision. In one week that meant more than 30 GitHub issues.
 - **Real personal data.** Names and emails of people I see every week.
 
 ## How I built it, and what I didn't choose
@@ -34,7 +34,7 @@ I started from Lovable because I wanted to work on the app itself, not on scaffo
 
 ### Permissions in the database, not in the UI
 
-Reading the generated schema, I found what a demo never shows:
+Experience told me where to look, and in the generated database I found two problems a demo never shows:
 
 - **The first user to sign up became the organizer**, via a database trigger. If that row ever disappeared, the next random Google account would become admin. The role is now assigned by hand only.
 - **Anonymous and logged-in users still had write grants on the tables.** Revoked. Today anonymous users can't touch any table directly: everything goes through database functions that check the group's invite code on the backend.
@@ -67,8 +67,9 @@ Balancing teams has two problems: little data and a search space. A player who w
 
 - **It shipped on time.** The app was ready for the next Monday game, as planned.
 - **25 players are in, 1 match is recorded.** Then the Christmas break started; games resume in January. So the 1000-row limit was a problem I fixed before it hit, not one I watched happen.
-- **Only my group uses it.** The process is production-grade, the product isn't yet: notifications are missing, and there are open issues I want closed before letting others in (players' name privacy, for one). The code already supports multiple groups, each with its own invite code.
-- **The monthly checks haven't run yet.** I'll update this post with their first results.
+- **Only my group uses it.** The process is production-grade, the product isn't yet: there are open issues I want closed before letting others in (players' name privacy, for one). The code already supports multiple groups, each with its own invite code.
+- **Notifications came right after.** Push reminders and an installable app (PWA) went live the day after this post, together with match cancellation that alerts everyone signed up. That's material for a part 2.
+- **The first automated check is in, and it's a C.** The code review ran three days after launch and graded the code C, mostly over the brand-new notifications. I'll add the full results here once the first cycle of checks (security, load, review) is done.
 
 ## What it cost
 
@@ -80,7 +81,7 @@ Balancing teams has two problems: little data and a search space. A player who w
 
 The process didn't prevent mistakes. It surfaced them early:
 
-- **Migrations out of order.** PRs opened in parallel created migrations whose timestamps, once merged, were older than the latest one in production. `supabase db push` refused them and the deploy stopped. Twice I had to rename one.
+- **Migrations out of order.** PRs opened in parallel created migrations whose timestamps, once merged, were older than the latest one in production. `supabase db push` refused them and the deploy stopped. Twice a migration had to be renamed.
 - **The backup that blocked the deploy.** The backup checked a hard-coded list of tables. When a PR removed a table, the check failed and stopped the CD; a few hours later it failed again on a table not created yet. Now it checks the tables that actually exist.
 - **A `.env` file committed by Lovable.** It only had the project URL and the publishable key, public by design. No secret to rotate, but exactly where one would end up one day.
 
