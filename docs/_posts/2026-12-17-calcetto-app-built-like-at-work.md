@@ -34,7 +34,7 @@ I started from Lovable because I wanted to work on the app itself, not on scaffo
 
 ### Permissions in the database, not in the UI
 
-In the generated database I found two problems a demo never shows:
+Experience told me where to look, and in the generated database I found two problems a demo never shows:
 
 - **The first user to sign up became the organizer**, via a database trigger. If that row ever disappeared, the next random Google account would become admin. The role is now assigned by hand only.
 - **Anonymous and logged-in users still had write grants on the tables.** Revoked. Today anonymous users can't touch any table directly: everything goes through database functions that check the group's invite code on the backend.
