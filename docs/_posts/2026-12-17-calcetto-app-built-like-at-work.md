@@ -67,8 +67,9 @@ Balancing teams has two problems: little data and a search space. A player who w
 
 - **It shipped on time.** The app was ready for the next Monday game, as planned.
 - **25 players are in, 1 match is recorded.** Then the Christmas break started; games resume in January. So the 1000-row limit was a problem I fixed before it hit, not one I watched happen.
-- **Only my group uses it.** The process is production-grade, the product isn't yet: notifications are missing, and there are open issues I want closed before letting others in (players' name privacy, for one). The code already supports multiple groups, each with its own invite code.
-- **The monthly checks haven't run yet.** I'll update this post with their first results.
+- **Only my group uses it.** The process is production-grade, the product isn't yet: there are open issues I want closed before letting others in (players' name privacy, for one). The code already supports multiple groups, each with its own invite code.
+- **Notifications came right after.** Push reminders and an installable app (PWA) went live the day after this post, together with match cancellation that alerts everyone signed up. That's material for a part 2.
+- **The first automated check is in, and it's a C.** The code review ran three days after launch and graded the code C, mostly over the brand-new notifications. I'll add the full results here once the first cycle of checks (security, load, review) is done.
 
 ## What it cost
 
